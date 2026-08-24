@@ -5,12 +5,12 @@ import org.json.JSONTokener
 import java.io.File
 
 object CRooDConfigurationLoader {
-    val croodConfigOfUserDir: CRooDConfig = readConfiguration("${System.getenv("HOME")}/crood.json")
-
     val defaultConfiguration = CRooDConfig(
         annotations = Annotations(useJakarta = false, useTransient = false),
         frameworks = Frameworks(isMicronaut = false)
     )
+
+    val croodConfigOfUserDir: CRooDConfig = readConfiguration("${System.getenv("HOME")}/crood.json")
 
     fun readConfiguration(configFile: String): CRooDConfig {
         val file = File(configFile)
