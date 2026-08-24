@@ -100,14 +100,14 @@ tasks {
     }
 
     jooq {
-        version.set("3.17.4")
+        version.set("3.18.38")
         configurations {
             create("main") {
                 generateSchemaSourceOnCompilation.set(false)
                 jooqConfiguration.apply {
                     withLogging(org.jooq.meta.jaxb.Logging.WARN).withGenerator(
                         generator.apply {
-                            name = "xyz.chrisime.crood.codegen.KDomainGenerator"
+                            name = "org.jooq.codegen.KotlinGenerator"
                             strategy.apply {
                                 name = "xyz.chrisime.crood.codegen.DomainGeneratorStrategy"
                             }
@@ -122,6 +122,8 @@ tasks {
                                     .withDeprecated(false)
                                     .withRecords(true)
                                     .withImmutablePojos(true)
+                                    .withPojosAsKotlinDataClasses(true)
+                                    .withKotlinNotNullPojoAttributes(true)
                                     .withRoutines(true)
                                     .withGlobalObjectReferences(true)
                                     .withGlobalKeyReferences(true)
